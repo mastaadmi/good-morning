@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suprabhat Cards</title>
+<meta name="claude:search" content="A good morning greeting card maker in Hindi and English. Pick a message and a flower or sunrise background, add your name and photo, then save or share the card. Also a WhatsApp good morning image maker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#fff8ee;--card:#fff;--ink:#3b2314;--line:#ecd9bd;--accent:#b8460e}
+@media (prefers-color-scheme:dark){:root{--bg:#1d140e;--card:#2a1e15;--ink:#f8ead8;--line:#4a3626;--accent:#f08a46}}
+:root[data-theme="dark"]{--bg:#1d140e;--card:#2a1e15;--ink:#f8ead8;--line:#4a3626;--accent:#f08a46}
+:root[data-theme="light"]{--bg:#fff8ee;--card:#fff;--ink:#3b2314;--line:#ecd9bd;--accent:#b8460e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+h1{margin:0;font-size:28px;color:var(--accent)}h2{font-size:20px;margin:18px 0 8px}
+button,.btn{font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+canvas,#fallback{width:100%;height:auto;border-radius:16px;display:block}
+input[type=text],textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:100%}label{display:block}
+#msgs{display:grid;gap:8px;max-height:280px;overflow:auto}#msgs button{justify-content:flex-start;text-align:left;font-weight:500}
+@media(min-width:760px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr)}header{grid-column:1/-1}.preview{position:sticky;top:12px;align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>सुप्रभात · Suprabhat Cards</h1><div>Make your good morning card in a few taps.</div></header>
+<section class="preview">
+<canvas id="cv" width="1080" height="1350" role="img" aria-label="Card preview"></canvas>
+<img id="fallback" alt="Your card. Long-press to save it." hidden>
+<div class="row" style="margin-top:10px">
+<button id="share" hidden>Share · भेजें</button>
+<button id="save">Save image · सेव करें</button>
+<button id="copy">Copy text</button>
+<a class="btn" id="wa" target="_blank" rel="noopener">Send text on WhatsApp</a>
+</div>
+<div class="row" style="margin-top:8px"><button id="today">☀️ Today's card · आज का कार्ड</button><button id="surprise">🎲 Surprise me · नया दिखाओ</button><button id="invite" hidden>Tell a friend · दोस्त को बताएँ</button></div>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>1. Language · भाषा</h2><div class="row" id="langs"></div>
+<h2>Greeting · अभिवादन</h2><div class="row" id="greets"></div>
+<div class="row" style="margin-top:8px"><button id="day">Add day · दिन जोड़ें</button></div>
+<h2>2. Message · संदेश</h2><div class="row" id="cats" style="margin-bottom:8px"></div><div id="msgs"></div>
+<h2><label for="custom">Or write your own · अपना संदेश</label></h2><textarea id="custom" rows="2" maxlength="280"></textarea>
+<h2>3. Picture · तस्वीर</h2><div class="row" id="bgs"></div>
+<label class="btn" style="margin-top:8px">Use my own picture<input type="file" id="bgfile" accept="image/*" hidden></label>
+<h2>Design · डिज़ाइन</h2><div class="row" id="layouts"></div>
+<h2>Size · आकार</h2><div class="row" id="sizes"></div>
+<h2><label for="name">Your name · आपका नाम</label></h2><input type="text" id="name" maxlength="30">
+<h2>Your photo · आपकी फ़ोटो</h2>
+<div class="row"><label class="btn">Choose photo<input type="file" id="photo" accept="image/*" hidden></label><button id="nophoto">Remove</button></div>
+<label>Zoom<input type="range" id="zoom" min="1" max="3" step="0.05" value="1"></label>
+<label>Move left or right<input type="range" id="px" min="-1" max="1" step="0.05" value="0"></label>
+<label>Move up or down<input type="range" id="py" min="-1" max="1" step="0.05" value="0"></label>
+<p>Your name and photo are remembered on this device. Nothing is uploaded.</p>
+</section>
+</main>
+<script>
+// CONTENT: plain data, so it can later move to a JSON file on a server.
+const CONTENT={
+hi:{label:'हिन्दी',title:'सुप्रभात',cats:{
+'शुभकामना':['आपका दिन फूलों की तरह महकता रहे।','नई सुबह आपके जीवन में नई खुशियाँ लाए।','आज का हर पल आपके लिए मंगलमय हो।','आपके घर में सुख, शांति और स्वास्थ्य बना रहे।','मुस्कुराते रहिए, आपका दिन शुभ हो।'],
+'प्रेरणा':['हर सुबह एक नया मौका है, इसे खुलकर अपनाइए।','छोटे कदम भी मंज़िल तक पहुँचाते हैं।','जो बीत गया उसे छोड़िए, आज को सुंदर बनाइए।','हौसला साथ हो तो हर रास्ता आसान लगता है।','अच्छी सोच से अच्छे दिन की शुरुआत होती है।'],
+'आशीर्वाद':['ईश्वर आपको सदा स्वस्थ और प्रसन्न रखे।','प्रभु की कृपा आप और आपके परिवार पर बनी रहे।','आपकी हर अच्छी मनोकामना पूरी हो।'],
+'सुविचार':['सूरज रोज़ यह याद दिलाता है कि ढलने के बाद भी फिर से चमका जा सकता है। हिम्मत रखिए, आपका समय भी आएगा।','रिश्ते बड़ी बातों से नहीं, छोटी-छोटी परवाह से निभते हैं। आज किसी अपने का हाल ज़रूर पूछिए।','जो मिला है उसके लिए धन्यवाद कहिए, जो चाहिए उसके लिए मेहनत कीजिए। संतोष और प्रयास साथ चलें तो जीवन सुंदर है।','मीठे बोल में कुछ खर्च नहीं होता, पर सुनने वाले का पूरा दिन बन जाता है।','उम्र चाहे जो भी हो, कुछ नया सीखने की सुबह कभी देर से नहीं होती।'],
+'परिवार':['घर वही सुंदर है जहाँ सुबह की चाय साथ पी जाए और मन की बात खुलकर कही जाए।','दूर रहकर भी जो रोज़ याद करें, वही सच्चे अपने होते हैं। आपको याद करके दिन शुरू किया है।','बड़ों का आशीर्वाद और बच्चों की हँसी, इनसे बड़ा कोई धन नहीं।']}},
+en:{label:'English',title:'Good Morning',cats:{
+'Wishes':['May your day bloom as brightly as these flowers.','A new morning, a new reason to smile.','Wishing you health, peace and happiness today.','May every hour of today be kind to you.','Sending you warm wishes with the rising sun.'],
+'Motivation':['Every sunrise is a fresh chance to begin again.','Small steps still take you forward.','Leave yesterday behind and make today beautiful.','A hopeful heart finds a way.','Start with a good thought and the day will follow.'],
+'Blessings':['May God keep you healthy and cheerful.','Blessings to you and your family today.','May your good wishes all come true.'],
+'Quotes':['The sun does not hurry, yet it lights the whole sky. Go at your own pace today, and keep going.','You cannot rewrite yesterday, but this morning is a clean page. Write something kind on it.','Gratitude turns an ordinary cup of tea into a celebration. Notice one good thing before the day gets busy.','A kind word costs nothing, yet someone may carry it with them all day.','It is never too late in life to learn something, forgive someone or begin again.'],
+'Family':['A home is happiest where the morning tea is shared and hearts speak freely.','Miles may keep us apart, but my first good wishes of the day are for you.','The blessings of elders and the laughter of children are true wealth.']}}};
+const BGS={sunrise:'Sunrise · सूर्योदय',lotus:'Lotus · कमल',marigold:'Marigold · गेंदा',rose:'Roses · गुलाब',hills:'Hills · पहाड़',sunflower:'Sunflower · सूरजमुखी',chai:'Morning chai · चाय'};
+const GREETS=['सुप्रभात','शुभ प्रभात','Good Morning','Suprabhat','गुड मॉर्निंग'];
+const LAYOUTS={top:'Classic',bottom:'Picture first',paper:'White card',frame:'Gold frame',hero:'Big photo'};
+const SIZES={post:'Chat · 4:5',status:'Status · 9:16'};
+const SITE_URL=''; // set this to your public address once the site is hosted
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d'),W=1080;let H=1350;
+let S={lang:'hi',cat:0,msg:0,bg:'sunrise',custom:'',name:'',photo:'',zoom:1,px:0,py:0,greet:'',day:false,layout:'top',size:'post'},photo=null,own=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('suprabhat')||'{}'))}catch(e){}
+const persist=()=>{try{localStorage.setItem('suprabhat',JSON.stringify(S))}catch(e){say('This browser is not allowing your name and photo to be saved.')}};
+const link=()=>SITE_URL||(window.self===window.top&&location.protocol==='https:'?location.origin+location.pathname:'');
+const greet=()=>S.greet||CONTENT[S.lang].title;
+const dayLine=()=>{const d=new Date().getDay();return S.lang==='hi'?'शुभ '+['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][d]:'Happy '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]};
+const cats=()=>Object.keys(CONTENT[S.lang].cats);
+const message=()=>S.custom.trim()||CONTENT[S.lang].cats[cats()[S.cat]][S.msg]||'';
+
+const oval=(x,y,rx,ry,a,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()};
+function sky(a,b,c){const l=g.createLinearGradient(0,0,0,H);l.addColorStop(0,a);l.addColorStop(.55,b);l.addColorStop(1,c);g.fillStyle=l;g.fillRect(0,0,W,H)}
+function ring(x,y,r,n,c,off=0){for(let i=0;i<n;i++){const a=i/n*6.283+off;oval(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.5,r*.24,a,c)}}
+function marigold(x,y,r){['#e65c00','#f57c00','#ff9800','#ffb300'].forEach((c,i)=>ring(x,y,r*(1-i*.22),18-i*3,c,i*.3));oval(x,y,r*.15,r*.15,0,'#ffca28')}
+function rose(x,y,r){ring(x,y,r*1.15,5,'#2e7d32',.6);['#ad1457','#c2185b','#d81b60','#ec407a','#f06292'].forEach((c,i)=>ring(x,y,r*(1-i*.17),7,c,i*.7))}
+function lotus(x,y,r){oval(x,y+r*.35,r*1.3,r*.3,0,'#2e7d55');[[-1.35,'#ec6fa0'],[1.35,'#ec6fa0'],[-.9,'#f48fb1'],[.9,'#f48fb1'],[-.45,'#f8bbd0'],[.45,'#f8bbd0'],[0,'#fce4ec']].forEach(([a,c])=>oval(x+Math.sin(a)*r*.55,y-Math.cos(a)*r*.5+r*.2,r*.25,r*.65,a,c))}
+function scene(k){
+ if(k==='sunrise'){sky('#5c3b8a','#f4845f','#ffd56b');const s=g.createRadialGradient(540,900,40,540,900,500);s.addColorStop(0,'#fff6c2');s.addColorStop(.35,'#ffd54f');s.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=s;g.fillRect(0,0,W,H);oval(540,930,170,170,0,'#ffe27a');sea('#c85a54','#7b3f61')}
+ else if(k==='hills'){sky('#79b8e8','#fde2b3','#fff1d6');oval(800,560,110,110,0,'#fff3b0');hill(900,'#8fbf8f');hill(1020,'#5d9c6b');hill(1150,'#33704a')}
+ else if(k==='lotus'){sky('#bfe3f5','#7cc3c9','#1f6f78');lotus(540,1010,230);lotus(160,1170,120);lotus(930,1190,140)}
+ else if(k==='marigold'){sky('#7a1f1f','#a8321f','#5b1414');[[0,0,190],[1080,0,190],[220,40,110],[860,40,110],[130,1230,200],[950,1230,200],[540,1290,170]].forEach(f=>marigold(...f))}
+ else if(k==='sunflower'){sky('#8fd0f4','#d9f0ff','#fff3c4');[[110,1210,210],[960,1180,240],[540,1300,170],[1030,90,130]].forEach(([x,y,r])=>{ring(x,y,r,16,'#f9a825');ring(x,y,r*.85,16,'#fdd835',.2);oval(x,y,r*.36,r*.36,0,'#5d3a1a')})}
+ else if(k==='chai'){sky('#f6d7a7','#d99a5b','#6d3f22');oval(540,1190,330,70,0,'#f4e3c8');g.fillStyle='#fff8ee';g.beginPath();g.moveTo(370,940);g.lineTo(710,940);g.quadraticCurveTo(690,1200,540,1200);g.quadraticCurveTo(390,1200,370,940);g.fill();g.strokeStyle='#fff8ee';g.lineWidth=34;g.beginPath();g.arc(715,1030,70,-1.4,1.6);g.stroke();oval(540,940,170,34,0,'#a9622f');g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=14;[470,540,610].forEach(x=>{g.beginPath();g.moveTo(x,890);g.bezierCurveTo(x-60,830,x+60,780,x,710);g.stroke()})}
+ else{sky('#fde4ec','#f9c5d5','#f3a6c0');[[60,60,170],[1010,90,140],[150,1210,200],[520,1270,150],[910,1190,220]].forEach(f=>rose(...f))}
+}
+function sea(a,b){const l=g.createLinearGradient(0,930,0,H);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,930,W,H-930);g.fillStyle='rgba(255,224,130,.7)';for(let i=0;i<10;i++){const w=340-i*24;g.fillRect(540-w/2,955+i*34,w,9)}}
+function hill(y,c){g.fillStyle=c;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(300,y-220,520,y+90,760,y-60);g.quadraticCurveTo(940,y-150,1080,y-20);g.lineTo(W,H);g.lineTo(0,H);g.fill()}
+function cover(img,x,y,w,h,z=1,px=0,py=0){const s=Math.max(w/img.width,h/img.height)*z,dw=img.width*s,dh=img.height*s;g.drawImage(img,x-(dw-w)*(1-px)/2,y-(dh-h)*(1-py)/2,dw,dh)}
+function wrap(t,max){const out=[];let line='';for(const w of t.split(/\s+/)){const n=line?line+' '+w:w;if(g.measureText(n).width>max&&line){out.push(line);line=w}else line=n}out.push(line);return out}
+const font=(w,s)=>g.font=`${w} ${s}px 'Baloo 2','Noto Sans Devanagari',sans-serif`;
+const box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+const bgc=document.createElement('canvas');bgc.width=W;bgc.height=1350;
+function background(){
+ if(S.bg==='own'&&own){cover(own,0,0,W,H);return}
+ scene(S.bg);
+}
+function face(x,y,r){g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();cover(photo,x-r,y-r,r*2,r*2,S.zoom,S.px,S.py);g.restore();g.lineWidth=12;g.strokeStyle='#fff';g.beginPath();g.arc(x,y,r+2,0,7);g.stroke()}
+function draw(){
+ $('fallback').hidden=true;cv.hidden=false;
+ const full=S.size==='status'?1920:1350;
+ cv.height=H=full;
+ // scenes are drawn at 4:5, then scaled to fill taller sizes
+ if(full!==1350&&S.bg!=='own'){H=1350;scene(S.bg);bgc.getContext('2d').drawImage(cv,0,0);H=full;cover(bgc,0,0,W,H)}else background();
+ const L=S.layout,hero=L==='hero'&&photo,paper=L==='paper',frame=L==='frame';
+ const tall=H>1350,hr=tall?250:180,hy=tall?370:240,top=hero?hy+hr+30:130,bottom=H-(hero?195:350),head=230+(S.day?70:0);
+ let size=68,lines,h;do{font(500,size);lines=wrap(message(),820);h=head+lines.length*size*1.45+30;size-=3}while(h>bottom-top&&size>26);size+=3;
+ const y=L==='top'?Math.max(top,190-(h>800?60:0)):L==='bottom'?bottom-h:top+(bottom-top-h)/2;
+ if(frame){g.fillStyle='rgba(20,8,4,.38)';g.fillRect(0,0,W,H);g.strokeStyle='#ffd978';g.lineWidth=14;g.strokeRect(30,30,W-60,H-60);g.lineWidth=4;g.strokeRect(54,54,W-108,H-108)}
+ else box(60,y,960,h,40,paper?'rgba(255,252,245,.94)':'rgba(30,12,8,.62)');
+ g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=frame?12:0;
+ g.fillStyle=paper?'#a3360a':'#ffd978';font(800,112);g.fillText(greet(),540,y+110,880);
+ if(S.day){font(700,48);g.fillText(dayLine(),540,y+220,880)}
+ g.fillStyle=paper?'#3b2314':'#fff';font(500,size);lines.forEach((l,i)=>g.fillText(l,540,y+head+size*.6+i*size*1.45,900));
+ g.shadowBlur=0;
+ const name=S.name.trim(),by=H-200;
+ if(hero)face(540,hy,hr);else if(photo)face(220,by,135);
+ if(name){font(700,52);const w=Math.min(g.measureText(name).width+70,620),x=photo&&!hero?390:540-w/2,ny=hero?H-160:by-10;box(x,ny,w,90,20,'rgba(30,12,8,.72)');g.fillStyle='#fff';g.fillText(name,x+w/2,ny+48,w-40)}
+ // small signature on every card, so receivers learn where it came from
+ font(700,30);const mark='Suprabhat Cards'+(link()?' · '+link().replace(/^https:\/\/|\/$/g,''):'');const mw=Math.min(g.measureText(mark).width+36,940);box(540-mw/2,H-52,mw,40,20,'rgba(0,0,0,.45)');g.fillStyle='#fff';g.fillText(mark,540,H-30,mw-20);
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
+}
+const text=()=>[greet()+'! 🌅',S.day&&dayLine(),message(),S.name.trim()&&'— '+S.name.trim(),link()&&'अपना कार्ड बनाएँ · Make your own: '+link()].filter(Boolean).join('\n');
+function daily(seed){
+ const c=cats(),cat=seed%c.length,list=CONTENT[S.lang].cats[c[cat]],bg=Object.keys(BGS),lay=Object.keys(LAYOUTS).filter(k=>k!=='hero'||photo);
+ set({cat,msg:seed%list.length,custom:'',bg:bg[seed%bg.length],layout:lay[seed%lay.length]});
+}
+function group(el,items,on,pick){el.replaceChildren(...items.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',k===on);b.onclick=()=>pick(k);return b}))}
+function ui(){
+ group($('langs'),Object.entries(CONTENT).map(([k,v])=>[k,v.label]),S.lang,k=>set({lang:k,cat:0,msg:0,custom:'',greet:''}));
+ group($('greets'),GREETS.map(t=>[t,t]),greet(),k=>set({greet:k}));
+ group($('layouts'),Object.entries(LAYOUTS),S.layout,k=>{set({layout:k});if(k==='hero'&&!photo)say('Add your photo below to use this design.')});
+ group($('sizes'),Object.entries(SIZES),S.size,k=>set({size:k}));
+ $('day').setAttribute('aria-pressed',S.day);
+ group($('cats'),cats().map((c,i)=>[i,c]),S.cat,i=>set({cat:i,msg:0,custom:''}));
+ group($('msgs'),CONTENT[S.lang].cats[cats()[S.cat]].map((m,i)=>[i,m]),S.custom.trim()?-1:S.msg,i=>set({msg:i,custom:''}));
+ const b=Object.entries(BGS);if(own)b.push(['own','My picture']);
+ group($('bgs'),b,S.bg,k=>set({bg:k}));
+ $('custom').value=S.custom;draw();
+}
+function set(p){Object.assign(S,p);persist();ui()}
+function load(file,max,done){const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);done(c)};i.onerror=()=>say('That picture could not be opened. Try a JPG or PNG.');i.src=u}
+const say=t=>$('status').textContent=t;
+$('photo').onchange=e=>{const f=e.target.files[0];if(f)load(f,800,c=>{photo=c;set({photo:c.toDataURL('image/jpeg',.85),zoom:1,px:0,py:0});$('zoom').value=1;$('px').value=0;$('py').value=0});e.target.value=''};
+$('bgfile').onchange=e=>{const f=e.target.files[0];if(f)load(f,1600,c=>{own=c;set({bg:'own'})});e.target.value=''};
+$('day').onclick=()=>set({day:!S.day});
+$('today').onclick=()=>{const n=new Date();daily(Math.floor((n-n.getTimezoneOffset()*6e4)/864e5));say("Here is today's card. Come back tomorrow for a new one.")};
+$('surprise').onclick=()=>daily(Math.floor(Math.random()*1e6));
+if(link()){$('invite').hidden=false;$('invite').onclick=()=>{const t='Make your own good morning card with your photo: '+link();navigator.share?navigator.share({text:t}).catch(()=>{}):window.location.href='https://wa.me/?text='+encodeURIComponent(t)}}
+navigator.storage?.persist?.().catch(()=>{});
+$('nophoto').onclick=()=>{photo=null;set({photo:''})};
+for(const k of ['zoom','px','py']){$(k).value=S[k];$(k).oninput=e=>{S[k]=+e.target.value;persist();draw()}}
+$('name').value=S.name;$('name').oninput=e=>{S.name=e.target.value;persist();draw()};
+$('custom').oninput=e=>{S.custom=e.target.value;persist();draw()};
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+const framed=window.self!==window.top;
+let dl=null;
+if(window.claude?.use)claude.use('downloads').then(d=>dl=d);
+function showImage(){$('fallback').src=cv.toDataURL('image/jpeg',.92);$('fallback').hidden=false;cv.hidden=true;say('Long-press the picture to save it.')}
+$('save').onclick=async()=>{const b=await blob();try{if(dl){await dl.save({filename:'good-morning.jpg',data:b});say('Saved. Attach it in WhatsApp from your downloads.')}else if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='good-morning.jpg';a.click();say('Saved to your downloads.')}else showImage()}catch(e){showImage()}};
+$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>say('Text copied.'),()=>say('Copy was blocked. Use the WhatsApp button instead.'));
+if(!framed&&navigator.canShare){$('share').hidden=false;$('share').onclick=async()=>{const f=new File([await blob()],'good-morning.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]}))navigator.share({files:[f],text:text()}).catch(()=>{});else showImage()}}
+if(S.bg==='own')S.bg='sunrise';
+if(S.photo){const i=new Image();i.onload=()=>{photo=i;draw()};i.src=S.photo}
+ui();
+document.fonts&&Promise.all([500,700,800].map(w=>document.fonts.load(w+" 40px 'Baloo 2'",'सुप्रभात Good'))).then(draw,()=>{});
+</script>
+</body>
+</html>
