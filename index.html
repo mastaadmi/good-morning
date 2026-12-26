@@ -4,271 +4,301 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suprabhat Cards</title>
-<meta name="claude:search" content="A good morning greeting card maker in Hindi and English. Each visit opens with a different quote and picture; add your name and photo, then send or save the card. A WhatsApp good morning image maker.">
-<meta name="description" content="सुप्रभात कार्ड: हिन्दी और English good morning quotes, अपनी फ़ोटो और नाम के साथ WhatsApp पर भेजें।">
+<meta name="claude:search" content="A good morning greeting card maker in Hindi and English. One big card with a new quote and picture on each visit; change the message or picture, add your name and photo, then send or save. A WhatsApp good morning image maker.">
+<meta name="description" content="सुप्रभात और Good Morning कार्ड हिन्दी और English में। सुविचार, दोहे और सुंदर तस्वीरें, अपने नाम और फ़ोटो के साथ WhatsApp पर भेजें। मुफ़्त।">
+<link rel="canonical" href="https://mastaadmi.github.io/good-morning/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mastaadmi.github.io/good-morning/">
+<meta property="og:title" content="सुप्रभात · अपना Good Morning कार्ड बनाएँ">
+<meta property="og:description" content="सुंदर तस्वीर, अच्छे विचार, और आपका नाम व फ़ोटो। मुफ़्त।">
+<meta property="og:image" content="https://mastaadmi.github.io/good-morning/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff8ef">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
-:root{--bg:#fff6ec;--surface:#fff;--ink:#2a1a12;--muted:#6e5a4e;--line:#ecdcc8;--accent:#8e2c48;--soft:#fbe9ee;--go:#11704a}
-@media (prefers-color-scheme:dark){:root{--bg:#191210;--surface:#261c19;--ink:#f8ede2;--muted:#c3ad9e;--line:#43322b;--accent:#f0809f;--soft:#3d232c;--go:#1d8a5e}}
-:root[data-theme="dark"]{--bg:#191210;--surface:#261c19;--ink:#f8ede2;--muted:#c3ad9e;--line:#43322b;--accent:#f0809f;--soft:#3d232c;--go:#1d8a5e}
-:root[data-theme="light"]{--bg:#fff6ec;--surface:#fff;--ink:#2a1a12;--muted:#6e5a4e;--line:#ecdcc8;--accent:#8e2c48;--soft:#fbe9ee;--go:#11704a}
+:root{--bg:#fff8ef;--surface:#fff;--ink:#2a1a12;--muted:#67544a;--line:#e6d5c1;--accent:#8e2c48;--soft:#fbe9ee;--go:#11704a}
+@media (prefers-color-scheme:dark){:root{--bg:#191210;--surface:#261c19;--ink:#f8ede2;--muted:#c9b4a6;--line:#4a3830;--accent:#f28fab;--soft:#3d232c;--go:#1a7f56}}
+:root[data-theme="dark"]{--bg:#191210;--surface:#261c19;--ink:#f8ede2;--muted:#c9b4a6;--line:#4a3830;--accent:#f28fab;--soft:#3d232c;--go:#1a7f56}
+:root[data-theme="light"]{--bg:#fff8ef;--surface:#fff;--ink:#2a1a12;--muted:#67544a;--line:#e6d5c1;--accent:#8e2c48;--soft:#fbe9ee;--go:#11704a}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-padding:calc(36vh + 80px) 0 100px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif}
-button,.btn{font:inherit;font-weight:700;min-height:48px;padding:6px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;max-width:1000px;margin:auto}
-h1{margin:0;font-size:24px;color:var(--accent);line-height:1.2}
-.seg{display:flex;gap:4px}.seg button{min-height:40px;padding:2px 12px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,.btn{font:inherit;font-weight:700;min-height:52px;padding:6px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-main{max-width:1000px;margin:auto;padding:0 0 110px}
-.stage{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 14px 0}
-.frame{position:relative;width:fit-content;max-width:100%;margin:auto}
-#cv,#fallback{display:block;max-width:100%;max-height:36vh;width:auto;height:auto;margin:auto;border-radius:18px;box-shadow:0 6px 24px rgba(60,20,10,.18)}
-#next{background:var(--soft);border-color:transparent;color:var(--accent);min-height:56px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--line);margin-top:6px}
-nav button{border:0;border-radius:0;background:none;padding:2px;border-bottom:4px solid transparent;color:var(--muted)}
-nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.panel{padding:14px}
-h2{font-size:17px;margin:18px 0 8px;color:var(--muted)}h2:first-child{margin-top:0}
+:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;width:100%;max-width:560px;margin:0 auto}
+h1{margin:0;font-size:25px;color:var(--accent);line-height:1.2}
+#langs{display:flex;gap:6px}#langs button{min-height:44px;padding:2px 12px}
+#stage{flex:1;min-height:120px;padding:0 14px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#cv,#fallback{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 6px 22px rgba(60,20,10,.2)}
+#home{flex:none;width:100%;max-width:560px;margin:0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+#prev:disabled{opacity:.4;cursor:default}#next{background:var(--soft);border-color:transparent;color:var(--accent)}
+.edit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.edit button{flex-direction:column;gap:2px;padding:8px 4px;line-height:1.2;font-size:18px}
+.send{display:flex;gap:10px}#send{flex:1;background:var(--go);border-color:var(--go);color:#fff;font-size:24px;min-height:62px}#save{min-height:62px}
+#sheet{flex:none;height:56dvh;width:100%;max-width:560px;margin:10px auto 0;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -4px 24px rgba(60,20,10,.18);display:flex;flex-direction:column}
+.shead{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1.5px solid var(--line)}
+.shead h2{margin:0;font-size:22px}#done{background:var(--go);border-color:var(--go);color:#fff}
+.sbody{overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+h3{font-size:18px;margin:22px 0 8px;color:var(--muted)}h3:first-child{margin-top:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{border-radius:99px;min-height:44px}
-.list{display:grid;gap:8px}.list button{justify-content:flex-start;text-align:left;font-weight:500;padding:10px 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;position:sticky;top:-14px;z-index:1;background:var(--surface);margin:-14px -14px 0;padding:12px 14px}.chips button{flex:none;border-radius:99px;min-height:48px}
+.list{display:grid;gap:10px}.list button{justify-content:flex-start;text-align:left;font-weight:500;padding:12px 14px;white-space:pre-line;background:var(--bg)}
 .list button[aria-pressed="true"]{background:var(--soft);color:var(--ink);border:2.5px solid var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
-.grid button{padding:0;overflow:hidden;border:3px solid transparent;aspect-ratio:4/5}
-.grid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.grid canvas{width:100%;height:100%;display:block}
-input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-input[type=range]{width:100%;height:36px;accent-color:var(--accent)}label{display:block}
-.bar button{padding:4px 12px;white-space:nowrap}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--surface);border-top:1.5px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-.bar div{display:flex;gap:8px;max-width:520px;margin:auto}
-#send{flex:1;background:var(--go);border-color:var(--go);color:#fff;font-size:21px;min-height:56px}
-#save{min-height:56px}
-#status{position:fixed;left:14px;right:14px;bottom:92px;z-index:4;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid button{padding:0;border:0;aspect-ratio:4/5;background-size:500% 500%;border-radius:14px}
+.grid button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 7px var(--accent)}
+input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;height:40px;accent-color:var(--accent)}label{display:block}label.btn{display:inline-flex;position:relative}
+input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+#status{position:fixed;left:14px;right:14px;top:64px;z-index:4;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center}
 #status:empty{display:none}
-.note{color:var(--muted);font-size:16px}
-@media(min-width:800px){main{display:grid;grid-template-columns:440px minmax(0,1fr);gap:16px;align-items:start}.stage{top:12px}#cv,#fallback{max-height:68vh}}
-@media(max-height:620px){.stage{position:static}}
+.note{color:var(--muted);font-size:17px}
+@media(max-height:640px){#home{gap:8px}.edit button{flex-direction:row;padding:4px;min-height:48px}.edit svg{display:none}button{min-height:46px}#send,#save{min-height:52px}}
+@media(max-width:350px){.edit button{font-size:16px}h1{font-size:21px}}
 </style>
 </head>
 <body>
-<header><h1 id="brand">सुप्रभात</h1><div class="seg" id="langs" role="group" aria-label="भाषा / Language"></div></header>
-<main>
-<div class="stage">
-<div class="frame"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Card preview"></canvas><img id="fallback" alt="Your card. Long-press to save it." hidden></div>
-<nav role="tablist"><button role="tab" data-tab="quote" data-t="tQuote"></button><button role="tab" data-tab="pic" data-t="tPic"></button><button role="tab" data-tab="style" data-t="tStyle"></button><button role="tab" data-tab="me" data-t="tMe"></button></nav>
+<header><h1 data-t="brand"></h1><div id="langs" role="group" aria-label="भाषा / Language"></div></header>
+<div id="stage"><canvas id="cv" width="1080" height="1350" role="img"></canvas><img id="fallback" alt="" hidden></div>
+<div id="home">
+<div class="nav"><button id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span data-t="prev"></span></button><button id="next"><span data-t="next"></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="edit">
+<button data-sheet="msg"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><span data-t="eMsg"></span></button>
+<button data-sheet="pic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-4 3 2 4-4 5 5"/></svg><span data-t="ePic"></span></button>
+<button data-sheet="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span data-t="eMe"></span></button>
 </div>
-<div>
-<section class="panel" id="p-quote">
+<div class="send"><button id="send"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span id="sendlabel"></span></button><button id="save" data-t="save"></button></div>
+</div>
+<section id="sheet" aria-labelledby="stitle" hidden>
+<div class="shead"><h2 id="stitle"></h2><button id="done" data-t="done"></button></div>
+<div class="sbody" id="s-msg" hidden>
 <div class="chips" id="cats"></div><div class="list" id="msgs"></div>
-<h2><label for="custom" data-t="own"></label></h2><textarea id="custom" rows="2" maxlength="280"></textarea>
-<div class="row" style="margin-top:10px"><button id="copy" data-t="copy"></button><button id="watext" data-t="watext"></button></div>
-</section>
-<section class="panel" id="p-pic" hidden>
-<label class="btn" style="margin-bottom:12px"><span data-t="ownPic"></span><input type="file" id="bgfile" accept="image/*" style="position:absolute;opacity:0;width:1px"></label>
-<div class="grid" id="bgs"></div>
-</section>
-<section class="panel" id="p-style" hidden>
-<h2 data-t="hDesign"></h2><div class="row" id="layouts"></div>
-<h2 data-t="hGreet"></h2><div class="row" id="greets"></div>
-<div class="row" style="margin-top:8px"><button id="day" data-t="day"></button></div>
-<h2 data-t="hSize"></h2><div class="row" id="sizes"></div>
-</section>
-<section class="panel" id="p-me" hidden>
-<h2><label for="name" data-t="name"></label></h2><input type="text" id="name" maxlength="30" autocomplete="name">
-<h2 data-t="photo"></h2>
-<div class="row"><label class="btn"><span data-t="choose"></span><input type="file" id="photo" accept="image/*" style="position:absolute;opacity:0;width:1px"></label><button id="nophoto" data-t="remove"></button></div>
-<div id="adjust"><label><span data-t="zoom"></span><input type="range" id="zoom" min="1" max="3" step="0.05"></label><label><span data-t="lr"></span><input type="range" id="px" min="-1" max="1" step="0.05"></label><label><span data-t="ud"></span><input type="range" id="py" min="-1" max="1" step="0.05"></label></div>
-<p class="note" data-t="privacy"></p>
-<button id="invite" data-t="invite" hidden></button>
-</section>
+<h3><label for="custom" data-t="own"></label></h3><textarea id="custom" rows="3" maxlength="280"></textarea>
+<button id="usemine" data-t="usemine" style="margin-top:8px" hidden></button>
+<h3 data-t="hGreet"></h3><div class="row" id="greets"></div><div class="row" style="margin-top:8px"><button id="day" data-t="day"></button></div>
+<h3 data-t="hText"></h3><div class="row"><button id="watext" data-t="watext"></button><button id="copy" data-t="copy"></button></div>
 </div>
-</main>
+<div class="sbody" id="s-pic" hidden>
+<div class="grid" id="bgs"></div>
+<label class="btn" style="margin-top:14px"><span data-t="ownPic"></span><input type="file" id="bgfile" accept="image/*"></label>
+<h3 data-t="hDesign"></h3><div class="row" id="layouts"></div>
+<h3 data-t="hSize"></h3><div class="row" id="sizes"></div>
+</div>
+<div class="sbody" id="s-me" hidden>
+<h3><label for="name" data-t="name"></label></h3><input type="text" id="name" maxlength="30" autocomplete="name">
+<h3 data-t="photo"></h3>
+<div class="row"><label class="btn"><span id="chooselabel"></span><input type="file" id="photo" accept="image/*"></label><button id="nophoto" data-t="remove"></button></div>
+<div id="adjust" style="margin-top:12px"><label><span data-t="zoom"></span><input type="range" id="zoom" min="1" max="3" step="0.05"></label><label><span data-t="lr"></span><input type="range" id="px" min="-1" max="1" step="0.05"></label><label><span data-t="ud"></span><input type="range" id="py" min="-1" max="1" step="0.05"></label></div>
+<p class="note" data-t="privacy"></p>
+<div class="row"><button id="install" data-t="install" hidden></button><button id="invite" data-t="invite" hidden></button></div>
+</div>
+</section>
 <p id="status" role="status"></p>
-<div class="bar"><div><button id="next" data-t="next"></button><button id="send"></button><button id="save" data-t="save"></button></div></div>
 <script src="quotes.js"></script>
 <script>
 const T={
-hi:{next:'✨ नया',tQuote:'संदेश',tPic:'तस्वीर',tStyle:'डिज़ाइन',tMe:'मेरी फ़ोटो',own:'या अपना संदेश लिखें',copy:'संदेश कॉपी करें',watext:'सिर्फ़ संदेश भेजें',ownPic:'🖼️ अपनी तस्वीर लगाएँ',hDesign:'कार्ड का रूप',hGreet:'अभिवादन',day:'दिन का नाम जोड़ें',hSize:'आकार',name:'आपका नाम',photo:'आपकी फ़ोटो',choose:'📷 फ़ोटो चुनें',remove:'हटाएँ',zoom:'फ़ोटो बड़ी-छोटी करें',lr:'दाएँ-बाएँ',ud:'ऊपर-नीचे',privacy:'आपका नाम और फ़ोटो इसी फ़ोन में सेव रहते हैं। कहीं अपलोड नहीं होते।',invite:'दोस्त को यह ऐप भेजें',send:'📤 भेजें',save:'सेव करें',saved:'सेव हो गया। अब WhatsApp में तस्वीर जोड़कर भेजें।',copied:'संदेश कॉपी हो गया।',noCopy:'कॉपी नहीं हो पाया।',bad:'यह तस्वीर नहीं खुली। JPG या PNG चुनें।',need:'यह डिज़ाइन देखने के लिए "मेरी फ़ोटो" में फ़ोटो जोड़ें।',hold:'तस्वीर को देर तक दबाकर सेव करें।',noStore:'इस ब्राउज़र में आपका नाम और फ़ोटो सेव नहीं हो पा रहे।'},
-en:{next:'✨ New',tQuote:'Message',tPic:'Picture',tStyle:'Design',tMe:'My photo',own:'Or write your own message',copy:'Copy message',watext:'Send message only',ownPic:'🖼️ Use my own picture',hDesign:'Card design',hGreet:'Greeting',day:'Add the day',hSize:'Size',name:'Your name',photo:'Your photo',choose:'📷 Choose photo',remove:'Remove',zoom:'Zoom',lr:'Left or right',ud:'Up or down',privacy:'Your name and photo stay saved on this phone. Nothing is uploaded.',invite:'Send this app to a friend',send:'📤 Send',save:'Save',saved:'Saved. Attach the picture in WhatsApp.',copied:'Message copied.',noCopy:'Could not copy.',bad:'That picture could not be opened. Try a JPG or PNG.',need:'Add a photo under "My photo" to see this design.',hold:'Long-press the picture to save it.',noStore:'This browser is not letting your name and photo be saved.'}};
-const GREETS=['सुप्रभात','शुभ प्रभात','Good Morning','Suprabhat','गुड मॉर्निंग'];
-const LAYOUTS={top:['क्लासिक','Classic'],bottom:['तस्वीर पहले','Picture first'],paper:['सफ़ेद कार्ड','White card'],frame:['सुनहरा फ़्रेम','Gold frame'],hero:['बड़ी फ़ोटो','Big photo']};
-const SIZES={post:['चैट','Chat'],status:['स्टेटस','Status']};
-const SITE_URL='';
-const $=id=>document.getElementById(id),cv=$('cv'),W=1080;let g=cv.getContext('2d'),H=1350;
+hi:{brand:'सुप्रभात कार्ड',prev:'पिछला',next:'नया कार्ड',eMsg:'संदेश',ePic:'तस्वीर',eMe:'नाम-फ़ोटो',eMeNew:'नाम जोड़ें',send:'भेजें',sendSave:'सेव करके भेजें',save:'सेव',done:'हो गया',tmsg:'संदेश चुनें',tpic:'तस्वीर चुनें',tme:'आपका नाम और फ़ोटो',own:'या अपना संदेश लिखें',usemine:'मेरा लिखा संदेश लगाएँ',hGreet:'ऊपर क्या लिखें',day:'दिन का नाम जोड़ें',hText:'सिर्फ़ संदेश, बिना तस्वीर',watext:'WhatsApp पर भेजें',copy:'कॉपी करें',ownPic:'अपनी तस्वीर लगाएँ',hDesign:'कार्ड का रूप',hSize:'कहाँ भेजना है',name:'आपका नाम',photo:'आपकी फ़ोटो',choose:'फ़ोटो चुनें',change:'फ़ोटो बदलें',remove:'हटाएँ',zoom:'फ़ोटो बड़ी करें',lr:'दाएँ-बाएँ',ud:'ऊपर-नीचे',privacy:'नाम और फ़ोटो इसी फ़ोन में सेव रहते हैं, अगली बार फिर नहीं भरने होंगे। कहीं अपलोड नहीं होते।',install:'फ़ोन की स्क्रीन पर लगाएँ',invite:'दोस्त को बताएँ',saved:'तस्वीर सेव हो गई। अब WhatsApp में जोड़कर भेजें।',copied:'संदेश कॉपी हो गया।',noCopy:'कॉपी नहीं हो पाया।',bad:'यह तस्वीर नहीं खुली। दूसरी चुनें।',need:'पहले नाम-फ़ोटो में अपनी फ़ोटो जोड़ें।',hold:'तस्वीर को देर तक दबाकर सेव करें।',noStore:'इस ब्राउज़र में नाम और फ़ोटो सेव नहीं हो पा रहे।',noPic:'तस्वीर नहीं आई। इंटरनेट देखें।'},
+en:{brand:'Good Morning',prev:'Back',next:'New card',eMsg:'Message',ePic:'Picture',eMe:'My photo',eMeNew:'Add name',send:'Send',sendSave:'Save to send',save:'Save',done:'Done',tmsg:'Choose a message',tpic:'Choose a picture',tme:'Your name and photo',own:'Or write your own message',usemine:'Use my own message',hGreet:'Heading',day:'Add the day',hText:'Message only, no picture',watext:'Send on WhatsApp',copy:'Copy',ownPic:'Use my own picture',hDesign:'Card style',hSize:'Where will you send it?',name:'Your name',photo:'Your photo',choose:'Choose photo',change:'Change photo',remove:'Remove',zoom:'Make photo bigger',lr:'Left or right',ud:'Up or down',privacy:'Your name and photo stay saved on this phone, so you only add them once. Nothing is uploaded.',install:'Add to phone screen',invite:'Tell a friend',saved:'Picture saved. Now attach it in WhatsApp.',copied:'Message copied.',noCopy:'Could not copy.',bad:'That picture could not be opened. Try another.',need:'Add your photo first, under My photo.',hold:'Long-press the picture to save it.',noStore:'This browser is not letting your name and photo be saved.',noPic:'The picture did not load. Check your internet.'}};
+const GREETS=['सुप्रभात','शुभ प्रभात','Good Morning','Suprabhat','गुड मॉर्निंग','राम राम','नमस्ते'];
+const LAYOUTS={top:['सादा','Simple'],paper:['सफ़ेद काग़ज़','White paper'],frame:['सुनहरा फ़्रेम','Gold frame'],hero:['बड़ी फ़ोटो','Big photo']};
+const SIZES={post:['चैट में','In a chat'],status:['स्टेटस पर','On Status']};
+const BG={sunrise:['सूर्योदय','Sunrise'],marigold:['गेंदा','Marigold'],lotus:['कमल','Lotus'],redrose:['लाल गुलाब','Red rose'],mistmountains:['पहाड़ और कोहरा','Misty mountains'],toran:['तोरण','Marigold garland'],pinkrose:['गुलाबी गुलाब','Pink rose'],temple:['मंदिर','Temple'],sunflower:['सूरजमुखी','Sunflower'],chai:['कुल्हड़ चाय','Clay cup of tea'],goldclouds:['सुनहरे बादल','Golden clouds'],yellowrose:['पीला गुलाब','Yellow rose'],boat:['नाव','Boat'],hibiscus:['गुड़हल','Hibiscus'],greenvalley:['हरी घाटी','Green valley'],diyas:['दीये','Lamps'],lotusnight:['चाँदनी में कमल','Lotus by moonlight'],blossom:['गुलाबी फूल','Blossom'],violetlake:['शांत झील','Quiet lake'],dewleaf:['ओस की बूँदें','Dew on leaves'],jasmine:['सफ़ेद फूल','White flowers'],pinkdawn:['गुलाबी सवेरा','Pink dawn'],tulips:['ट्यूलिप','Tulips'],daisy:['डेज़ी','Daisies'],peacock:['मोरपंख','Peacock feather']};
+const BGKEYS=Object.keys(BG),SITE_URL='';
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d'),W=1080;let H=1350;
 
-/* ---------- drawn backgrounds ---------- */
-let seed=1;const rnd=(a=0,b=1)=>a+(b-a)*((seed=(seed*16807)%2147483647)/2147483647);
-const oval=(x,y,rx,ry,a,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()};
-const dot=(x,y,r,c)=>oval(x,y,r,r,0,c);
-function sky(...c){const l=g.createLinearGradient(0,0,0,1350);c.forEach((k,i)=>l.addColorStop(i/(c.length-1),k));g.fillStyle=l;g.fillRect(0,0,W,1350)}
-function glow(x,y,r,c){const s=g.createRadialGradient(x,y,0,x,y,r);s.addColorStop(0,c);s.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=s;g.fillRect(x-r,y-r,2*r,2*r)}
-function sun(x,y,r,c='#ffe27a'){glow(x,y,r*3,'#ffd54fcc');dot(x,y,r,c)}
-function ring(x,y,r,n,c,off=0,w=.24){for(let i=0;i<n;i++){const a=i/n*6.283+off;oval(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.5,r*w,a,c)}}
-function bloom(x,y,r,cols,n,heart,w){cols.forEach((c,i)=>ring(x,y,r*(1-i*.2),n,c,i*.35,w));if(heart)dot(x,y,r*.2,heart)}
-function corners(f){[[20,30,180],[1060,20,160],[250,10,90],[120,1230,210],[960,1240,220],[540,1310,150],[1070,1050,100]].forEach(([x,y,r])=>f(x,y,r))}
-const marigold=(x,y,r)=>bloom(x,y,r,['#e65c00','#f57c00','#ff9800','#ffb300'],16,'#ffca28');
-const rose=(c)=>(x,y,r)=>{ring(x,y,r*1.2,5,'#2e7d32',.6);bloom(x,y,r,c,7,0,.36)};
-function leaf(x,y,l,a,c='#2e7d32'){oval(x,y,l,l*.32,a,c)}
-function hill(y,c,amp=200){g.fillStyle=c;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(300,y-amp,520,y+90,760,y-60);g.quadraticCurveTo(940,y-150,1080,y-20);g.lineTo(W,1350);g.lineTo(0,1350);g.fill()}
-function peaks(y,h,c){g.fillStyle=c;g.beginPath();g.moveTo(0,1350);g.lineTo(0,y);for(let x=0;x<=1080;x+=135)g.lineTo(x+67,y-rnd(h*.3,h)),g.lineTo(x+135,y-rnd(0,h*.25));g.lineTo(W,1350);g.fill()}
-function water(y,a,b){const l=g.createLinearGradient(0,y,0,1350);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,y,W,1350-y);g.fillStyle='#ffe08277';for(let i=0;i<10;i++){const w=340-i*24;g.fillRect(540-w/2,y+25+i*34,w,8)}}
-function birds(n,y,c='#3b2030'){g.strokeStyle=c;g.lineWidth=6;for(let i=0;i<n;i++){const x=rnd(100,980),v=y+rnd(-120,120),s=rnd(18,40);g.beginPath();g.moveTo(x-s,v);g.quadraticCurveTo(x-s/2,v-s*.7,x,v);g.quadraticCurveTo(x+s/2,v-s*.7,x+s,v);g.stroke()}}
-function lotus(x,y,r){oval(x,y+r*.35,r*1.3,r*.3,0,'#2e7d55');[[-1.35,'#ec6fa0'],[1.35,'#ec6fa0'],[-.9,'#f48fb1'],[.9,'#f48fb1'],[-.45,'#f8bbd0'],[.45,'#f8bbd0'],[0,'#fce4ec']].forEach(([a,c])=>oval(x+Math.sin(a)*r*.55,y-Math.cos(a)*r*.5+r*.2,r*.25,r*.65,a,c))}
-function diya(x,y,r){glow(x,y-r*.9,r*2.4,'#ffb300aa');oval(x,y-r*.75,r*.2,r*.55,0,'#ffd54f');oval(x,y-r*.6,r*.1,r*.3,0,'#fff8e1');g.fillStyle='#b5532a';g.beginPath();g.ellipse(x,y,r,r*.6,0,0,3.1416);g.fill();oval(x,y,r,r*.18,0,'#e07a3f')}
-function stem(x,y,len){g.strokeStyle='#2e6b34';g.lineWidth=12;g.beginPath();g.moveTo(x,1350);g.quadraticCurveTo(x+30,y+len/2,x,y);g.stroke();leaf(x+35,y+len*.55,55,-.7)}
-function butterfly(x,y,s,c){oval(x-s*.5,y-s*.3,s*.55,s*.4,.6,c);oval(x+s*.5,y-s*.3,s*.55,s*.4,-.6,c);oval(x-s*.35,y+s*.3,s*.35,s*.28,-.6,c);oval(x+s*.35,y+s*.3,s*.35,s*.28,.6,c);oval(x,y,s*.08,s*.6,0,'#3e2723')}
-function scatter(n,y0,y1,f){for(let i=0;i<n;i++)f(rnd(0,1080),rnd(y0,y1),i)}
-
-const SCENES={
-sunrise:()=>{sky('#5c3b8a','#f4845f','#ffd56b');sun(540,930,170);water(930,'#c85a54','#7b3f61')},
-pinkdawn:()=>{sky('#3f51a3','#e57aa6','#ffd1a6');sun(760,900,120,'#fff0c2');birds(7,520);hill(1100,'#7a3f78');hill(1210,'#4c285c')},
-mountains:()=>{sky('#2b5c9e','#f7b27a','#ffe6b0');sun(540,720,130);peaks(940,330,'#8b7bb0');peaks(1080,260,'#5d5a8c');peaks(1230,200,'#35365c')},
-hills:()=>{sky('#79b8e8','#fde2b3','#fff1d6');sun(800,560,100,'#fff3b0');hill(900,'#8fbf8f');hill(1020,'#5d9c6b');hill(1150,'#33704a')},
-boat:()=>{sky('#f29a5c','#ffd28a','#fff0c0');sun(300,820,110);water(880,'#e0885a','#5e4a78');g.fillStyle='#3a2233';g.beginPath();g.moveTo(560,1110);g.quadraticCurveTo(750,1210,940,1100);g.quadraticCurveTo(750,1140,560,1110);g.fill();dot(760,1050,26,'#3a2233');g.fillRect(742,1070,36,75);birds(5,560)},
-lotus:()=>{sky('#bfe3f5','#7cc3c9','#1f6f78');lotus(540,1010,230);lotus(160,1170,120);lotus(930,1190,140)},
-lotusdusk:()=>{sky('#2c2350','#7a3f78','#1d3b56');sun(850,240,70,'#fff3d0');lotus(330,1060,200);lotus(820,1180,170);scatter(40,80,900,(x,y)=>dot(x,y,rnd(2,5),'#fff8'))},
-marigold:()=>{sky('#7a1f1f','#a8321f','#5b1414');corners(marigold)},
-toran:()=>{sky('#fff3d6','#ffdca0','#f7b267');for(let x=0;x<=1080;x+=135){leaf(x+67,135,85,1.57,'#388e3c');for(let y=0;y<(x/135%2?3:5);y++)marigold(x,40+y*78,48)}for(let x=45;x<1080;x+=90)marigold(x,30,55);diya(200,1180,110);diya(880,1180,110)},
-rose:()=>{sky('#fde4ec','#f9c5d5','#f3a6c0');corners(rose(['#ad1457','#c2185b','#d81b60','#ec407a','#f06292']))},
-redrose:()=>{sky('#2a0a12','#5a1424','#1c060c');corners(rose(['#7f0a1c','#a40f28','#c41c36','#e0324a','#ef5365']))},
-yellowrose:()=>{sky('#fffdf0','#fff0b8','#ffd97a');corners(rose(['#f9a825','#fbc02d','#fdd835','#ffee58','#fff59d']))},
-sunflower:()=>{sky('#8fd0f4','#d9f0ff','#fff3c4');corners((x,y,r)=>{ring(x,y,r,16,'#f9a825');ring(x,y,r*.85,16,'#fdd835',.2);dot(x,y,r*.36,'#5d3a1a')})},
-daisy:()=>{sky('#a8d8f0','#cdeac0','#5f9e52');scatter(34,950,1330,(x,y)=>bloom(x,y,rnd(40,85),['#ffffff'],12,'#f9a825',.16));corners((x,y,r)=>y<300&&bloom(x,y,r*.7,['#ffffff'],14,'#f9a825',.16))},
-jasmine:()=>{sky('#10382c','#1d5c45','#0c2a20');scatter(90,0,1350,(x,y)=>{if(y>260&&y<1000&&x>140&&x<940)return;leaf(x,y,60,rnd(0,6),'#2e7d55');bloom(x,y,rnd(30,55),['#fffdf5'],6,'#ffe082',.26)})},
-blossom:()=>{sky('#cfe8ff','#ffe3ef','#fff4f8');g.strokeStyle='#5d4037';g.lineCap='round';[[0,120,520,260,24],[220,190,470,60,12],[1080,1180,560,1100,28],[800,1140,640,1300,14]].forEach(([a,b,c,d,w])=>{g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.quadraticCurveTo((a+c)/2,b-60,c,d);g.stroke()});[[130,120],[300,190],[470,240],[420,80],[560,260],[960,1150],[800,1120],[660,1100],[650,1270],[900,1240]].forEach(([x,y])=>{for(let i=0;i<3;i++)bloom(x+rnd(-70,70),y+rnd(-60,60),rnd(35,60),['#f48fb1','#f8bbd0'],5,'#e91e63',.4)});scatter(30,300,1000,(x,y)=>oval(x,y,12,7,rnd(0,3),'#f48fb199'))},
-tulips:()=>{sky('#bde3ff','#fff1d6','#7cb342');sun(900,200,80);for(let i=0;i<13;i++){const x=40+i*84,y=rnd(980,1180),c=['#e53935','#fb8c00','#8e24aa','#ec407a'][i%4];stem(x,y,1350-y);oval(x-24,y-28,26,55,-.3,c);oval(x+24,y-28,26,55,.3,c);oval(x,y-20,28,62,0,c)}},
-lavender:()=>{sky('#ffb88c','#d9a7d9','#6a4c93');sun(540,800,120);hill(1000,'#7e57a8',80);for(let i=0;i<120;i++){const x=rnd(0,1080),y=rnd(1020,1300);g.fillStyle='#3f6b3a';g.fillRect(x,y,5,90);for(let k=0;k<5;k++)dot(x+rnd(-6,10),y-k*14,12-k,k%2?'#b388eb':'#8e5fc4')}},
-chai:()=>{sky('#f6d7a7','#d99a5b','#6d3f22');oval(540,1190,330,70,0,'#f4e3c8');g.fillStyle='#fff8ee';g.beginPath();g.moveTo(370,940);g.lineTo(710,940);g.quadraticCurveTo(690,1200,540,1200);g.quadraticCurveTo(390,1200,370,940);g.fill();g.strokeStyle='#fff8ee';g.lineWidth=34;g.beginPath();g.arc(715,1030,70,-1.4,1.6);g.stroke();oval(540,940,170,34,0,'#a9622f');g.strokeStyle='#fff9';g.lineWidth=14;[470,540,610].forEach(x=>{g.beginPath();g.moveTo(x,890);g.bezierCurveTo(x-60,830,x+60,780,x,710);g.stroke()})},
-diyas:()=>{sky('#1a0f33','#4a1c48','#2b0f1e');scatter(60,50,900,(x,y)=>glow(x,y,rnd(8,30),'#ffcc66aa'));diya(540,1150,160);diya(180,1210,105);diya(900,1210,105)},
-rangoli:()=>{sky('#3b1248','#6d1b5a','#2a0d33');[[540,1180,330],[0,0,280],[1080,0,280]].forEach(([x,y,r])=>{['#ffb300','#e91e63','#00acc1','#8bc34a','#ff7043'].forEach((c,i)=>ring(x,y,r*(1-i*.18),16-i*2,c,i*.2,.18));dot(x,y,r*.12,'#fff')})},
-peacock:()=>{sky('#052b3a','#0b5563','#063642');[-1.2,-.8,-.4,0,.4,.8,1.2].forEach(a=>{const x=540+Math.sin(a)*520,y=1420-Math.cos(a)*430;g.strokeStyle='#4caf8a';g.lineWidth=7;g.beginPath();g.moveTo(540,1450);g.quadraticCurveTo(540,y+150,x,y);g.stroke();oval(x,y,82,120,a,'#2e8b57');oval(x,y,62,92,a,'#d4a017');oval(x,y+12,45,66,a,'#00897b');oval(x,y+22,30,42,a,'#1a237e')})},
-temple:()=>{sky('#6a3d8f','#f08a5d','#ffd86f');sun(540,880,210);birds(9,480);g.fillStyle='#4a1f33';[[540,760,190],[300,940,120],[790,930,130]].forEach(([x,top,w])=>{g.beginPath();g.moveTo(x-w,1180);g.quadraticCurveTo(x-w*.45,top+90,x,top);g.quadraticCurveTo(x+w*.45,top+90,x+w,1180);g.fill();g.fillRect(x-4,top-80,8,90);g.beginPath();g.moveTo(x+4,top-80);g.lineTo(x+60,top-62);g.lineTo(x+4,top-44);g.fill()});g.fillRect(0,1150,1080,200)},
-forest:()=>{sky('#dcebd9','#a9c9b0','#3c6650');sun(760,330,90,'#fffbe0');[[880,'#86ab94',90],[1040,'#557f68',130],[1220,'#2c5240',180]].forEach(([y,c,h])=>{g.fillStyle=c;for(let x=-40;x<1120;x+=rnd(60,110)){const t=y-rnd(h*.4,h*1.4);g.beginPath();g.moveTo(x,t);g.lineTo(x+65,y+60);g.lineTo(x-65,y+60);g.fill()}g.fillRect(0,y+50,1080,300)})},
-goldbokeh:()=>{sky('#5a3210','#b8741a','#3d2008');scatter(90,0,1350,(x,y)=>{const r=rnd(15,90);glow(x,y,r*1.6,'#ffe08255');dot(x,y,r*.5,'#ffd54f33')})},
-rainbow:()=>{sky('#8ecbff','#d8f1ff','#e9fbe0');g.lineWidth=36;['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#5e35b1'].forEach((c,i)=>{g.strokeStyle=c;g.beginPath();g.arc(540,1300,520-i*36,3.14,6.28);g.stroke()});[[180,1180],[900,1190],[120,200],[880,150]].forEach(([x,y])=>{[-90,0,90].forEach(d=>dot(x+d,y+(d?20:-25),d?70:95,'#fff'))});hill(1280,'#66bb6a',90)},
-kites:()=>{sky('#4aa8e8','#aee0ff','#fff0cf');[[170,230,90],[860,180,110],[760,1020,80],[260,1110,120],[960,900,55]].forEach(([x,y,s],i)=>{g.fillStyle=['#e53935','#fb8c00','#8e24aa','#43a047','#d81b60'][i];g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*.8,y);g.lineTo(x,y+s);g.lineTo(x-s*.8,y);g.fill();g.strokeStyle='#ffffffcc';g.lineWidth=3;g.beginPath();g.moveTo(x,y+s);g.bezierCurveTo(x-60,y+s+90,x+60,y+s+150,x-20,y+s+260);g.stroke()});hill(1280,'#a1887f',60)},
-teagarden:()=>{sky('#b9dcef','#eef6dd','#cfe3b0');sun(230,420,90,'#fff6c0');peaks(900,230,'#7fa6a0');for(let r=0;r<7;r++){const y=900+r*70;for(let x=-30+(r%2)*30;x<1130;x+=75)oval(x,y+rnd(-8,8),52+r*3,36+r*2,0,r%2?'#2f7d3b':'#469a46')}},
-beach:()=>{sky('#ff9a8b','#ffc48a','#ffe7ad');sun(720,800,140);water(860,'#3fa7b5','#1b6f8a');g.fillStyle='#e8c48a';g.beginPath();g.moveTo(0,1100);g.quadraticCurveTo(420,1080,640,1350);g.lineTo(0,1350);g.fill();g.strokeStyle='#5d4037';g.lineWidth=28;g.beginPath();g.moveTo(130,1260);g.quadraticCurveTo(90,900,200,620);g.stroke();[-2.9,-2.3,-1.6,-.9,-.3,.35].forEach(a=>leaf(200+Math.cos(a)*120,620+Math.sin(a)*90,140,a,'#2e7d32'))},
-butterflies:()=>{sky('#e3f2d9','#fff6d8','#ffd9c0');corners((x,y,r)=>y>900&&bloom(x,y,r*.8,['#ec407a','#f48fb1'],9,'#ffd54f',.3));[[180,220,80,'#fb8c00'],[880,160,65,'#8e24aa'],[970,900,55,'#1e88e5'],[130,940,50,'#d81b60'],[540,1130,95,'#f4511e']].forEach(a=>butterfly(...a))},
-balloons:()=>{sky('#90d5ff','#e8f7ff','#fff4dd');[[160,260,90],[910,210,100],[780,1060,120],[250,1150,90],[980,880,60]].forEach(([x,y,r],i)=>{const c=['#e53935','#8e24aa','#fb8c00','#00897b','#3949ab'][i];g.strokeStyle='#6d4c41';g.lineWidth=3;g.beginPath();g.moveTo(x,y+r*1.2);g.quadraticCurveTo(x+40,y+r*2,x,y+r*2.8);g.stroke();oval(x,y,r,r*1.2,0,c);oval(x-r*.35,y-r*.45,r*.18,r*.3,.5,'#fff8')})}
-};
-const BGKEYS=Object.keys(SCENES);
-function scene(k){seed=BGKEYS.indexOf(k)*977+41;g.lineCap='round';(SCENES[k]||SCENES.sunrise)()}
-function renderScene(k){const c=document.createElement('canvas');c.width=W;c.height=1350;const keep=g;g=c.getContext('2d');scene(k);g=keep;return c}
-
-/* ---------- state ---------- */
-let S={lang:'hi',cat:0,msg:0,bg:'sunrise',custom:'',name:'',photo:'',zoom:1,px:0,py:0,greet:'',day:false,layout:'top',size:'post'},photo=null,own=null,tab='quote',bgCache={};
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-Object.assign(S,read('suprabhat',{}));
+/* ---------- saved on this phone ---------- */
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k);return true}catch(e){return false}};
+let S={lang:'hi',cat:0,msg:0,bg:'sunrise',mine:'',useMine:false,name:'',zoom:1,px:0,py:0,greet:'',day:false,layout:'top',keep:false,size:'post'},photo=null,own=null,sheet='';
+const old=get('suprabhat',{});
+if(old.photo){if(put('suprabhat-photo',old.photo))delete old.photo}
+if(old.custom)old.mine=old.custom;delete old.custom;
+for(const k in S)if(k in old)S[k]=old[k];
+if(!LAYOUTS[S.layout])S.layout='top';
+const persist=()=>put('suprabhat',S)||say(t('noStore'));
 const t=k=>T[S.lang][k],li=()=>S.lang==='hi'?0:1;
-const say=m=>{$('status').textContent=m;clearTimeout(say.id);say.id=setTimeout(()=>$('status').textContent='',4500)};
-const persist=()=>{try{localStorage.setItem('suprabhat',JSON.stringify(S))}catch(e){say(t('noStore'))}};
+const say=m=>{$('status').textContent=m;clearTimeout(say.id);say.id=setTimeout(()=>$('status').textContent='',5000)};
 const cats=()=>Object.keys(CONTENT[S.lang].cats),quotes=()=>CONTENT[S.lang].cats[cats()[S.cat]];
-const message=()=>S.custom.trim()||quotes()[S.msg];
+const message=()=>S.useMine&&S.mine.trim()?S.mine.trim():quotes()[S.msg];
 const framed=window.self!==window.top;
 const link=()=>SITE_URL||(!framed&&location.protocol==='https:'?location.origin+location.pathname:'');
 const greet=()=>S.greet||CONTENT[S.lang].title;
-const dayLine=()=>new Intl.DateTimeFormat(S.lang==='hi'?'hi-IN':'en-IN',{weekday:'long'}).format(new Date()).replace(/^/,S.lang==='hi'?'शुभ ':'Happy ');
+const dayLine=()=>(S.lang==='hi'?'शुभ ':'Happy ')+new Intl.DateTimeFormat(S.lang==='hi'?'hi-IN':'en-IN',{weekday:'long'}).format(new Date());
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const hash=s=>{let h=5381;for(const c of s)h=h*33+c.codePointAt(0)|0;return (h>>>0).toString(36)};
 
-/* a different card for every visitor and visit: skip quotes this phone has already seen */
+/* a new card for every visit; quotes already seen on this phone wait until the rest are used */
+let trail=[],pos=-1;
+const snap=()=>({lang:S.lang,cat:S.cat,msg:S.msg,bg:S.bg,layout:S.layout,useMine:S.useMine});
 function fresh(){
- const all=cats().flatMap((c,i)=>CONTENT[S.lang].cats[c].map((_,j)=>i+'.'+j));
- let seen=read('suprabhat-seen',{}),used=new Set(seen[S.lang]||[]),left=all.filter(k=>!used.has(k));
- if(!left.length){used=new Set();left=all}
- const k=pick(left);used.add(k);seen[S.lang]=[...used];
- try{localStorage.setItem('suprabhat-seen',JSON.stringify(seen))}catch(e){}
- const [cat,msg]=k.split('.').map(Number);
- Object.assign(S,{cat,msg,custom:'',bg:pick(BGKEYS.filter(b=>b!==S.bg)),layout:pick(['top','top','paper','frame','bottom'].concat(photo?['hero']:[]))});
+ if(pos>=0)trail[pos]=snap();
+ const seen=get('suprabhat-seen3',{}),used=new Set(seen[S.lang]||[]);
+ let all=cats().flatMap((c,i)=>CONTENT[S.lang].cats[c].map((q,j)=>({i,j,q,k:hash(q)}))),left=all.filter(a=>!used.has(a.k));
+ if(!left.length){used.clear();left=all}
+ const long=left.filter(a=>a.q.includes('\n')),a=pick(long.length&&Math.random()<.7?long:left);
+ used.add(a.k);seen[S.lang]=[...used];put('suprabhat-seen3',seen);
+ const recent=trail.slice(-8).map(x=>x.bg);
+ Object.assign(S,{cat:a.i,msg:a.j,useMine:false,bg:pick(BGKEYS.filter(b=>b!==S.bg&&!recent.includes(b)))});
+ if(!S.keep)S.layout=pick(['top','top','top','paper','frame']);
+ trail=trail.slice(0,pos+1);trail.push(snap());if(trail.length>30)trail.shift();pos=trail.length-1;
 }
+function back(){if(pos<1)return;trail[pos]=snap();Object.assign(S,trail[--pos]);persist();ui()}
+function forward(){if(pos<trail.length-1){trail[pos]=snap();Object.assign(S,trail[++pos])}else fresh();persist();ui()}
 
-/* ---------- card ---------- */
+/* ---------- pictures ---------- */
+const pics={};
+/* fetched as data, so the finished card can always be saved */
+function pic(k){return pics[k]||(pics[k]=fetch('img/'+k+'.jpg').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>toImage(URL.createObjectURL(b))).catch(e=>{delete pics[k];throw e}))}
+const toImage=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+
+/* ---------- the card ---------- */
 const font=(w,s)=>g.font=`${w} ${s}px 'Baloo 2','Noto Sans Devanagari',sans-serif`;
 const box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
 function cover(img,x,y,w,h,z=1,px=0,py=0){const s=Math.max(w/img.width,h/img.height)*z,dw=img.width*s,dh=img.height*s;g.drawImage(img,x-(dw-w)*(1-px)/2,y-(dh-h)*(1-py)/2,dw,dh)}
-function wrap(s,max){const out=[];let line='';for(const w of s.split(/\s+/)){const n=line?line+' '+w:w;if(g.measureText(n).width>max&&line){out.push(line);line=w}else line=n}out.push(line);return out}
-function face(x,y,r){g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();cover(photo,x-r,y-r,r*2,r*2,S.zoom,S.px,S.py);g.restore();g.lineWidth=12;g.strokeStyle='#fff';g.beginPath();g.arc(x,y,r+2,0,7);g.stroke()}
-function draw(){
+function wrap(s,max){const go=m=>{const out=[];let l='';for(const w of s.split(/ +/)){const n=l?l+' '+w:w;if(l&&g.measureText(n).width>m){out.push(l);l=w}else l=n}out.push(l);return out};
+ let best=go(max);for(let m=max-30;m>max*.45;m-=30){const r=go(m);if(r.length>best.length||r.some(l=>g.measureText(l).width>max))break;best=r}return best} // even lines, no lone last word
+const by=l=>l.startsWith('— ');
+function layoutText(room,lt=false,max=900){
+ const hard=message().split('\n').map(l=>l.trim()).filter(Boolean),many=hard.length>1;
+ const fit=(s,f)=>{font(lt?700:500,s);const ls=f();return{s,ls,h:ls.reduce((a,l)=>a+(by(l)?s*1.3:s*1.42),0)}};
+ for(let s=many?74:82;s>=48;s-=2){const r=fit(s,()=>many?hard:wrap(hard[0],max-20));if(r.h<=room&&r.ls.every(l=>g.measureText(l).width<=max)&&(many||r.ls.length<=5))return r}
+ for(let s=58;s>24;s-=2){const r=fit(s,()=>hard.flatMap(l=>wrap(l,max)));if(r.h<=room||s<=26)return r}
+}
+/* bright pictures get dark lettering on a soft light wash, so a morning card stays bright */
+const tiny=document.createElement('canvas');tiny.width=8;tiny.height=10;const tk=tiny.getContext('2d',{willReadFrequently:true});
+function bright(img){if(!img)return false;if(img.lum===undefined){tk.drawImage(img,0,img.height*.16,img.width,img.height*.36,0,0,8,10);const d=tk.getImageData(0,0,8,10).data;let a=0;for(let i=0;i<d.length;i+=4)a+=.3*d[i]+.59*d[i+1]+.11*d[i+2];img.lum=a/(d.length/4)}return img.lum>168}
+function shade(y0,y1,a0,a1,c='24,8,14'){const l=g.createLinearGradient(0,y0,0,y1);for(let i=0;i<=6;i++){const u=i/6,e=u*u*(3-2*u);l.addColorStop(u,`rgba(${c},${a0+(a1-a0)*e})`)}g.fillStyle=l;g.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))}
+function face(x,y,r){g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=24;g.fillStyle='#fff';g.beginPath();g.arc(x,y,r+9,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();cover(photo,x-r,y-r,r*2,r*2,S.zoom,S.px,S.py);g.restore();g.lineWidth=5;g.strokeStyle='#e0a83a';g.beginPath();g.arc(x,y,r+9,0,7);g.stroke()}
+function paint(img){
  $('fallback').hidden=true;cv.hidden=false;
  cv.height=H=S.size==='status'?1920:1350;
- if(S.bg==='own'&&own)cover(own,0,0,W,H);else cover(bgCache[S.bg]||(bgCache[S.bg]=renderScene(S.bg)),0,0,W,H);
- const L=S.layout,hero=L==='hero'&&photo,paper=L==='paper',frame=L==='frame';
- const tall=H>1350,hr=tall?250:180,hy=tall?370:240,top=hero?hy+hr+30:130,bottom=H-(hero?195:350),head=230+(S.day?70:0);
- let size=68,lines,h;do{font(500,size);lines=wrap(message(),820);h=head+lines.length*size*1.45+30;size-=3}while(h>bottom-top&&size>26);size+=3;
- const y=L==='top'?Math.max(top,170):L==='bottom'?bottom-h:top+(bottom-top-h)/2;
- if(frame){g.fillStyle='rgba(20,8,4,.42)';g.fillRect(0,0,W,H);g.strokeStyle='#ffd978';g.lineWidth=14;g.strokeRect(30,30,W-60,H-60);g.lineWidth=4;g.strokeRect(54,54,W-108,H-108)}
- else box(60,y,960,h,40,paper?'rgba(255,252,245,.94)':'rgba(30,12,8,.62)');
- g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=frame?12:0;
- g.fillStyle=paper?'#8e2c48':'#ffd978';font(800,112);g.fillText(greet(),540,y+110,880);
- if(S.day){font(700,48);g.fillText(dayLine(),540,y+220,880)}
- g.fillStyle=paper?'#2a1a12':'#fff';font(500,size);lines.forEach((l,i)=>g.fillText(l,540,y+head+size*.6+i*size*1.45,900));
- g.shadowBlur=0;
- const name=S.name.trim(),by=H-200;
- if(hero)face(540,hy,hr);else if(photo)face(220,by,135);
- if(name){font(700,52);const w=Math.min(g.measureText(name).width+70,620),x=photo&&!hero?390:540-w/2,ny=hero?H-160:by-10;box(x,ny,w,90,20,'rgba(30,12,8,.72)');g.fillStyle='#fff';g.fillText(name,x+w/2,ny+48,w-40)}
- font(700,30);const mark='Suprabhat Cards'+(link()?' · '+link().replace(/^https:\/\/|\/$/g,''):''),mw=Math.min(g.measureText(mark).width+36,940);box(540-mw/2,H-52,mw,40,20,'rgba(0,0,0,.45)');g.fillStyle='#fff';g.fillText(mark,540,H-30,mw-20);
+ if(img)cover(img,0,0,W,H);else{const l=g.createLinearGradient(0,0,0,H);l.addColorStop(0,'#5c3b8a');l.addColorStop(.6,'#f4845f');l.addColorStop(1,'#ffd56b');g.fillStyle=l;g.fillRect(0,0,W,H)}
+ const L=S.layout,hero=L==='hero'&&photo,paper=L==='paper',frame=L==='frame',tall=H>1350,name=S.name.trim(),lite=!paper&&bright(img),dark=paper||lite,wash=lite?'255,251,242':'24,8,14',gold=dark?'#b07d1e':'#f0c860';
+ const hr=tall?230:165,top0=hero?hr*2+(tall?210:110):frame?100:tall?170:70;
+ const headH=150+(S.day?66:0)+46,foot=name||photo?250:110;
+ const T0=layoutText(H-top0-headH-foot-(hero||paper?70:tall?420:250),lite,paper?850:900),total=headH+T0.h;
+ let y=top0;
+ if(frame)y=Math.max(top0,(H-foot-total)/2);
+ if(frame){g.fillStyle=`rgba(${wash},${lite?.6:.5})`;g.fillRect(0,0,W,H);g.strokeStyle=gold;g.lineWidth=10;g.strokeRect(34,34,W-68,H-68);g.lineWidth=3;g.strokeRect(54,54,W-108,H-108);for(const[a,b]of[[34,34],[W-34,34],[34,H-34],[W-34,H-34]]){g.save();g.translate(a,b);g.rotate(.785);g.fillStyle=gold;g.fillRect(-17,-17,34,34);g.restore()}}
+ else if(paper){g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=30;box(60,y,960,total+50,34,'rgba(255,250,240,.95)');g.restore();g.strokeStyle='#c9973a';g.lineWidth=3;g.strokeRect(84,y+24,912,total+2);y+=14}
+ else{const end=Math.min(H,y+total+230);shade(0,end,lite?.78:.74,0,wash);shade(0,y+total*.75+120,lite?.35:.25,0,wash)}
+ if(!paper&&!frame&&(name||photo))shade(H,H-300,.62,0);
+ g.textAlign='center';g.textBaseline='middle';
+ if(!dark){g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=16;g.shadowOffsetY=3}else if(lite){g.shadowColor='rgba(255,252,244,.95)';g.shadowBlur=18}
+ g.fillStyle=dark?'#8e2c48':'#ffdb80';font(800,118);g.fillText(greet(),540,y+82,900);
+ let v=y+150;if(S.day){font(700,50);g.fillText(dayLine(),540,v+24,880);v+=66}
+ g.strokeStyle=g.fillStyle=gold;g.lineWidth=3;g.beginPath();g.moveTo(380,v+16);g.lineTo(515,v+16);g.moveTo(565,v+16);g.lineTo(700,v+16);g.stroke();g.save();g.translate(540,v+16);g.rotate(.785);g.fillRect(-8,-8,16,16);g.restore();
+ v+=46;
+ for(const l of T0.ls){const b=by(l),h=T0.s*(b?1.3:1.42);font(b||lite?700:500,b?T0.s*.8:T0.s);g.fillStyle=b?(dark?'#8e2c48':'#ffdb80'):dark?'#2a1a12':'#fff';g.fillText(l,540,v+h/2,930);v+=h}
+ const base=H-(frame?170:155);
+ if(hero)face(540,tall?hr+130:hr+60,hr);else if(photo)face(190,base-20,110);
+ if(name){font(700,58);const soft=frame&&lite;g.fillStyle=soft?'#2a1a12':'#fff';g.shadowColor=soft?'rgba(255,252,244,.95)':'rgba(0,0,0,.8)';g.shadowBlur=14;
+  if(paper){const w=Math.min(g.measureText(name).width+60,photo&&!hero?700:900),x=photo&&!hero?330:540-w/2;g.shadowBlur=0;box(x,base-68,w,96,24,'rgba(24,8,14,.72)');g.fillStyle='#fff'}
+  if(photo&&!hero){g.textAlign='left';g.fillText(name,paper?360:335,base-18,640);g.textAlign='center'}else g.fillText(name,540,base-18,860)}
+ g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+ font(700,32);const mark=link()?link().replace(/^https:\/\/|\/$/g,''):'Suprabhat Cards',mw=g.measureText(mark).width+40,my=H-(frame?92:44);box(540-mw/2,my-23,mw,46,23,'rgba(24,8,14,.6)');g.fillStyle='#fff';g.fillText(mark,540,my+2);
+ cv.setAttribute('aria-label',greet()+'. '+message());
 }
-const text=()=>[greet()+'! 🌅',S.day&&dayLine(),message(),S.name.trim()&&'— '+S.name.trim(),link()&&(S.lang==='hi'?'अपना कार्ड बनाएँ: ':'Make your own: ')+link()].filter(Boolean).join('\n');
+let turn=0,ready=Promise.resolve(null);
+function draw(){
+ const n=++turn,k=S.bg;
+ ready=(async()=>{
+  let img=null;try{img=k==='own'&&own?own:await pic(k==='own'?'sunrise':k)}catch(e){if(n===turn)say(t('noPic'))}
+  if(n!==turn)return ready;
+  paint(img);await new Promise(r=>setTimeout(r,150));if(n!==turn)return ready;
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
+  return n===turn?new File([b],'good-morning.jpg',{type:'image/jpeg'}):ready;
+ })();
+}
+const text=()=>[greet()+'! 🌅',S.day&&dayLine(),message(),S.name.trim()&&'🙏 '+S.name.trim(),link()&&(S.lang==='hi'?'\nअपना कार्ड बनाएँ: ':'\nMake your own: ')+link()].filter(Boolean).join('\n');
 
-/* ---------- interface ---------- */
+/* ---------- screen ---------- */
 function group(el,items,on,fn){el.replaceChildren(...items.map(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',k===on);b.onclick=()=>fn(k);return b}))}
 function thumbs(){
- const el=$('bgs');
- if(!el.children.length){
-  for(const k of BGKEYS){const b=document.createElement('button'),c=document.createElement('canvas');c.width=216;c.height=270;c.getContext('2d').drawImage(renderScene(k),0,0,216,270);b.append(c);b.dataset.bg=k;b.setAttribute('aria-label',k);b.onclick=()=>set({bg:k});el.append(b)}
- }
- for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.bg===S.bg);
+ const el=$('bgs');el.replaceChildren();
+ if(own){const b=document.createElement('button');b.style.background=`url(${own.src}) center/cover`;b.setAttribute('aria-label',t('ownPic'));b.setAttribute('aria-pressed',S.bg==='own');b.onclick=()=>set({bg:'own'});el.append(b)}
+ BGKEYS.forEach((k,i)=>{const b=document.createElement('button');b.dataset.bg=k;b.style.backgroundImage='url(img/thumbs.jpg)';b.style.backgroundPosition=`${i%5*25}% ${Math.floor(i/5)*25}%`;b.setAttribute('aria-label',BG[k][li()]);b.setAttribute('aria-pressed',S.bg===k);b.onclick=()=>set({bg:k});el.append(b)});
 }
+const canSend=()=>{try{return !framed&&!!navigator.canShare?.({files:[new File(['a'],'a.jpg',{type:'image/jpeg'})]})}catch(e){return false}};
+let installer=null;
 function ui(){
- document.documentElement.lang=S.lang;$('brand').textContent=S.lang==='hi'?'☀️ सुप्रभात':'☀️ Good Morning';
+ document.documentElement.lang=S.lang;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- group($('langs'),[['hi','हिन्दी'],['en','English']],S.lang,k=>{Object.assign(S,{lang:k,greet:''});fresh();persist();ui()});
- group($('cats'),cats().map((c,i)=>[i,c]),S.cat,i=>set({cat:i,msg:0,custom:''}));
- group($('msgs'),quotes().map((m,i)=>[i,m]),S.custom.trim()?-1:S.msg,i=>set({msg:i,custom:''}));
- group($('greets'),GREETS.map(g=>[g,g]),greet(),k=>set({greet:k}));
- group($('layouts'),Object.entries(LAYOUTS).map(([k,v])=>[k,v[li()]]),S.layout,k=>{set({layout:k});if(k==='hero'&&!photo)say(t('need'))});
- group($('sizes'),Object.entries(SIZES).map(([k,v])=>[k,v[li()]]),S.size,k=>set({size:k}));
- $('day').setAttribute('aria-pressed',S.day);
- document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===tab);$('p-'+b.dataset.tab).hidden=b.dataset.tab!==tab});
- if(tab==='pic')thumbs();
- $('custom').value=S.custom;$('name').value=S.name;
- for(const k of ['zoom','px','py'])$(k).value=S[k];
- $('adjust').hidden=$('nophoto').hidden=!photo;
- $('invite').hidden=!link();
- $('send').textContent=t('send');
+ if(!S.name.trim()&&!photo)document.querySelector('[data-t=eMe]').textContent=t('eMeNew');
+ $('sendlabel').textContent=t(canSend()?'send':'sendSave');$('save').hidden=!canSend();
+ $('prev').disabled=pos<1;
+ group($('langs'),[['hi','हिन्दी'],['en','English']],S.lang,k=>{if(k===S.lang)return;S.greet='';if(pos>=0)trail[pos]=snap();S.lang=k;const keep=S.useMine;trail=[];pos=-1;fresh();S.useMine=keep;persist();ui()});
+ $('home').hidden=!!sheet;$('sheet').hidden=!sheet;
+ for(const k of ['msg','pic','me'])$('s-'+k).hidden=sheet!==k;
+ if(sheet)$('stitle').textContent=t('t'+sheet);
+ if(sheet==='msg'){
+  group($('cats'),cats().map((c,i)=>[i,c]),S.cat,i=>{set({cat:i,msg:0,useMine:false});$('s-msg').scrollTop=0});
+  group($('msgs'),quotes().map((m,i)=>[i,m]),S.useMine?-1:S.msg,i=>set({msg:i,useMine:false}));
+  group($('greets'),GREETS.map(q=>[q,q]),greet(),k=>set({greet:k}));
+  $('day').setAttribute('aria-pressed',S.day);$('usemine').hidden=!S.mine.trim()||S.useMine;
+  if(document.activeElement!==$('custom'))$('custom').value=S.mine;
+ }
+ if(sheet==='pic'){
+  thumbs();
+  group($('layouts'),Object.entries(LAYOUTS).map(([k,v])=>[k,v[li()]]),S.layout,k=>{if(k==='hero'&&!photo)return say(t('need'));set({layout:k,keep:true})});
+  group($('sizes'),Object.entries(SIZES).map(([k,v])=>[k,v[li()]]),S.size,k=>set({size:k}));
+ }
+ if(sheet==='me'){
+  if(document.activeElement!==$('name'))$('name').value=S.name;
+  for(const k of ['zoom','px','py'])$(k).value=S[k];
+  $('adjust').hidden=$('nophoto').hidden=!photo;$('chooselabel').textContent=t(photo?'change':'choose');
+  $('invite').hidden=!link();$('install').hidden=!installer;
+ }
  draw();
 }
-function set(p){Object.assign(S,p);persist();ui()}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;ui();const p=$('p-'+tab),s=document.querySelector('.stage');if(p.getBoundingClientRect().top<s.offsetHeight-4)scrollBy(0,p.getBoundingClientRect().top-s.offsetHeight)});
-function load(file,max,done){const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);done(c)};i.onerror=()=>say(t('bad'));i.src=u}
-$('photo').onchange=e=>{const f=e.target.files[0];if(f)load(f,800,c=>{photo=c;set({photo:c.toDataURL('image/jpeg',.85),zoom:1,px:0,py:0})});e.target.value=''};
-$('bgfile').onchange=e=>{const f=e.target.files[0];if(f)load(f,1600,c=>{own=c;set({bg:'own'})});e.target.value=''};
-$('nophoto').onclick=()=>{photo=null;set({photo:'',layout:S.layout==='hero'?'top':S.layout})};
+function set(p){const y=sheet&&$('s-'+sheet).scrollTop,x=$('cats').scrollLeft;Object.assign(S,p);persist();ui();if(sheet)$('s-'+sheet).scrollTop=y;$('cats').scrollLeft=x}
+function open(k){sheet=k;try{history.pushState({sheet:k},'')}catch(e){}ui();$('s-'+k).scrollTop=0;
+ if(k==='msg'){const on=$('msgs').querySelector('[aria-pressed=true]'),c=$('cats').querySelector('[aria-pressed=true]');if(c)$('cats').scrollLeft=c.offsetLeft-40;if(on&&S.msg>1)$('s-msg').scrollTop=on.offsetTop-$('s-msg').offsetTop-90}
+ $('done').focus({preventScroll:true})}
+function close(){const k=sheet;if(!k)return;sheet='';ui();document.querySelector(`[data-sheet=${k}]`).focus({preventScroll:true})}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>open(b.dataset.sheet));
+/* the phone's Back button closes the panel instead of leaving the site */
+const done=()=>{if(history.state?.sheet)history.back();else close()};
+addEventListener('popstate',close);$('done').onclick=done;addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)done()});
+$('next').onclick=forward;$('prev').onclick=back;
+let sx=0,sy=0;$('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',e=>{const d=e.changedTouches[0],dx=d.clientX-sx;if(!sheet&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(d.clientY-sy))dx<0?forward():back()},{passive:true});
+
+async function shrink(file,max){const u=URL.createObjectURL(file);try{const i=await toImage(u),s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}finally{URL.revokeObjectURL(u)}}
+$('photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=await shrink(f,800);photo=await toImage(d);set({zoom:1,px:0,py:0});if(!put('suprabhat-photo',d))say(t('noStore'))}catch(x){say(t('bad'))}};
+$('bgfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=await shrink(f,1500);own=await toImage(d);set({bg:'own'});put('suprabhat-own',d)}catch(x){say(t('bad'))}};
+$('nophoto').onclick=()=>{photo=null;put('suprabhat-photo',null);set({layout:S.layout==='hero'?'top':S.layout})};
 for(const k of ['zoom','px','py'])$(k).oninput=e=>{S[k]=+e.target.value;persist();draw()};
 $('name').oninput=e=>{S.name=e.target.value;persist();draw()};
-$('custom').oninput=e=>{S.custom=e.target.value;persist();draw()};
+$('custom').oninput=e=>{S.mine=e.target.value;S.useMine=!!S.mine.trim();persist();draw();$('msgs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',!S.useMine&&i===S.msg));$('usemine').hidden=true};
+$('usemine').onclick=()=>set({useMine:true});
 $('day').onclick=()=>set({day:!S.day});
-$('next').onclick=()=>{fresh();persist();ui()};
-const blob=()=>new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+
 let dl=null;if(window.claude?.use)claude.use('downloads').then(d=>dl=d);
-function showImage(){$('fallback').src=cv.toDataURL('image/jpeg',.92);$('fallback').hidden=false;cv.hidden=true;say(t('hold'))}
-async function save(){const b=await blob();try{if(dl){await dl.save({filename:'good-morning.jpg',data:b})}else if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='good-morning.jpg';a.click()}else return showImage();say(t('saved'))}catch(e){showImage()}}
+function showImage(){$('fallback').src=cv.toDataURL('image/jpeg',.9);$('fallback').alt=t('hold');$('fallback').hidden=false;cv.hidden=true;say(t('hold'))}
+async function save(){try{const f=await ready;if(dl)await dl.save({filename:'good-morning.jpg',data:f});else if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='good-morning.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}else return showImage();say(t('saved'))}catch(e){showImage()}}
 $('save').onclick=save;
-/* the file is prepared ahead of the tap, so the phone still treats sharing as the user's action */
-let ready=null,timer;const prepare=()=>{ready=null;clearTimeout(timer);timer=setTimeout(async()=>ready=new File([await blob()],'good-morning.jpg',{type:'image/jpeg'}),200)};
-const paint=draw;draw=()=>{paint();prepare()};
-$('send').onclick=()=>{if(!framed&&ready&&navigator.canShare?.({files:[ready]}))navigator.share({files:[ready],text:text()}).catch(e=>{if(e.name!=='AbortError')save()});else save()};
+$('send').onclick=async()=>{if(!canSend())return save();const f=await ready;try{await navigator.share({files:[f],text:text()})}catch(e){if(e.name!=='AbortError')save()}};
 $('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>say(t('copied')),()=>say(t('noCopy')));
 const wa=s=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(s);a.target='_blank';a.rel='noopener';a.click()};
 $('watext').onclick=()=>wa(text());
-$('invite').onclick=()=>{const m=(S.lang==='hi'?'अपनी फ़ोटो वाला सुप्रभात कार्ड बनाएँ: ':'Make a good morning card with your photo: ')+link();navigator.share?navigator.share({text:m}).catch(()=>{}):wa(m)};
+$('invite').onclick=()=>{const m=(S.lang==='hi'?'अपने नाम और फ़ोटो वाला सुप्रभात कार्ड बनाएँ: ':'Make a good morning card with your name and photo: ')+link();navigator.share?navigator.share({text:m}).catch(()=>{}):wa(m)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;$('install').hidden=false});
+$('install').onclick=()=>{installer?.prompt();installer=null;$('install').hidden=true};
+
 navigator.storage?.persist?.().catch(()=>{});
-fresh();ui();
-if(S.photo){const i=new Image();i.onload=()=>{photo=i;ui()};i.src=S.photo}
-document.fonts&&Promise.all([500,700,800].map(w=>document.fonts.load(w+" 40px 'Baloo 2'",'सुप्रभात Good'))).then(()=>draw(),()=>{});
+if(!framed&&location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+(async()=>{
+ if(history.state?.sheet)try{history.replaceState(null,'')}catch(e){}
+ for(const [k,f] of [['suprabhat-photo',i=>photo=i],['suprabhat-own',i=>own=i]]){const d=get(k,old.photo&&k==='suprabhat-photo'?old.photo:null);if(d)try{f(await toImage(d))}catch(e){}}
+ fresh();persist();ui();
+ document.fonts&&Promise.all([500,700,800].map(w=>document.fonts.load(w+" 40px 'Baloo 2'",'सुप्रभात Good'))).then(draw,()=>{});
+})();
 </script>
 </body>
 </html>
