@@ -582,3 +582,82 @@ const CONTENT={
 }
 }
 };
+// New Year messages, shown from 26 December to 10 January.
+const NEWYEAR={
+"hi": {
+"title": "नववर्ष की शुभकामनाएँ",
+"cats": {
+"शुभकामनाएँ": [
+"नया साल आपके जीवन में\nसूरज जैसी रोशनी,\nफूलों जैसी महक\nऔर अपनों का साथ लाए।",
+"बीता साल जो भी लेकर गया,\nनया साल उससे ज़्यादा\nखुशियाँ लेकर आए।",
+"हर महीना मंगल हो,\nहर सप्ताह शुभ हो,\nहर दिन आपके चेहरे पर\nमुस्कान हो।",
+"पुराने गम पुराने साल में छूट जाएँ,\nनई खुशियाँ\nनए साल में\nआपके साथ चलें।",
+"आपके सपने पूरे हों,\nआपके अपने पास हों\nऔर हर सुबह\nआपके लिए ख़ास हो।",
+"साल नया, उमंग नई,\nहर कदम पर तरंग नई।\nआपको और आपके परिवार को\nढेरों शुभकामनाएँ।",
+"365 दिन, 365 मुस्कानें।\nयही दुआ है\nआपके नए साल के लिए।",
+"नए साल की पहली सुबह\nपहली शुभकामना\nआपके नाम।"
+],
+"नई शुरुआत": [
+"कैलेंडर बदलना आसान है।\nइस साल एक अच्छी आदत बदलिए,\nपूरी ज़िंदगी\nबदल जाएगी।",
+"नया साल एक कोरी किताब है।\nकलम आपके हाथ में है।\nइस बार एक सुंदर कहानी\nलिखिए।",
+"जो पिछले साल अधूरा रह गया,\nउसे बोझ मत समझिए।\nनया साल उसे पूरा करने का\nमौका है।",
+"इस साल बड़ा नहीं,\nबस अच्छा करने का संकल्प लीजिए।\nअच्छाई अपने आप\nबड़ी हो जाती है।",
+"बीते साल को धन्यवाद,\nउसने हमें सिखाया।\nनए साल का स्वागत,\nवह हमें आगे ले जाएगा।",
+"नए साल में\nथोड़ा कम सोचिए, थोड़ा ज़्यादा जिएँ,\nऔर रोज़ किसी एक को\nखुश कीजिए।"
+],
+"परिवार और दोस्त": [
+"साल बदलते रहेंगे,\nपर आपका और हमारा रिश्ता\nहर साल\nऔर गहरा होता जाए।",
+"नए साल में बस यही चाहिए:\nवही पुराने दोस्त,\nवही पुरानी हँसी\nऔर ढेर सारी नई यादें।",
+"जो साथ हैं, उन्हें गले लगाइए।\nजो दूर हैं, उन्हें फ़ोन कीजिए।\nनया साल अपनों से ही\nनया लगता है।",
+"इस साल आपने जो साथ दिया,\nउसके लिए दिल से धन्यवाद।\nनए साल में भी\nयह साथ बना रहे।",
+"आपके घर में हँसी गूँजे,\nरसोई में खुशबू रहे\nऔर परिवार हर त्योहार पर\nएक साथ रहे।",
+"माँ-पिता का आशीर्वाद,\nबच्चों की किलकारी\nऔर अपनों का प्यार,\nयही हो आपका नया साल।"
+],
+"आशीर्वाद": [
+"ईश्वर नए साल में आपको\nअच्छा स्वास्थ्य,\nमन की शांति\nऔर सच्चे अपने दें।",
+"प्रभु की कृपा से\nनया साल आपके घर\nसुख, समृद्धि और संतोष\nलेकर आए।",
+"हे प्रभु, नए साल में\nकोई भूखा न सोए,\nकोई अकेला न रहे,\nसबके घर दीया जले।",
+"आपके हर शुभ काम में\nभगवान का साथ हो,\nहर कठिन समय में\nउनका हाथ हो।",
+"सर्वे भवन्तु सुखिनः\nसर्वे सन्तु निरामयाः।\nनए साल में सब सुखी हों,\nसब निरोगी रहें।"
+]
+}
+},
+"en": {
+"title": "Happy New Year",
+"cats": {
+"Wishes": [
+"May the new year bring you\nlight like the sunrise,\nsweetness like flowers\nand the company of loved ones.",
+"Whatever the old year took,\nmay the new year return\nwith twice the joy.",
+"Twelve months of health,\nfifty-two weeks of peace,\nand a smile\nfor every single day.",
+"May old sorrows stay\nin the old year,\nand new happiness\nwalk beside you in this one.",
+"May your dreams come true,\nyour people stay close,\nand every morning\nfeel a little special.",
+"New year, new hope,\nnew reasons to smile.\nWarm wishes to you\nand your whole family.",
+"365 days, 365 smiles.\nThat is my wish\nfor your new year.",
+"On the first morning\nof the new year,\nmy first wish\nis for you."
+],
+"New beginnings": [
+"Changing the calendar is easy.\nChange one small habit this year,\nand your whole life\nmay change with it.",
+"The new year is a blank book\nand the pen is in your hand.\nWrite a beautiful story\nthis time.",
+"What was left unfinished\nis not a burden.\nThe new year\nis your chance to finish it.",
+"This year, do not promise something big.\nPromise something good.\nGoodness grows\nall by itself.",
+"Thank the old year.\nIt taught us.\nWelcome the new one.\nIt will carry us forward.",
+"This year,\nworry a little less, live a little more,\nand make one person happy\nevery day."
+],
+"Family and friends": [
+"Years will keep changing.\nMay the bond between us\nonly grow deeper\nwith each one.",
+"All I want this new year:\nthe same old friends,\nthe same old laughter\nand many new memories.",
+"Hug those who are near.\nCall those who are far.\nIt is our people\nwho make a year feel new.",
+"Thank you for standing by me\nthis past year.\nMay we walk together\nthrough the next one too.",
+"May your home be full of laughter,\nyour kitchen full of good food,\nand your family together\nat every festival.",
+"A parent's blessing,\na child's laughter\nand the love of your own people:\nmay that be your new year."
+],
+"Blessings": [
+"May God give you this year\ngood health,\na peaceful mind\nand people who truly care.",
+"By God's grace,\nmay the new year bring\njoy, plenty and contentment\nto your home.",
+"In this new year, Lord,\nmay no one sleep hungry,\nmay no one be alone,\nmay a lamp glow in every home.",
+"May God be with you\nin every good task,\nand hold your hand\nthrough every hard one.",
+"May all be happy.\nMay all be free from illness.\nLet this be our prayer\nfor the new year."
+]
+}
+}
+};

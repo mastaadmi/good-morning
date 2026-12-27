@@ -1,6 +1,6 @@
 // Lets the site open without internet. Pages and quotes: newest first. Pictures and fonts: saved copy first.
-const C='suprabhat-v4';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','quotes.js','img/thumbs.jpg','img/sunrise.jpg'])))});
+const C='suprabhat-v5';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','quotes.js','img/thumbs2.jpg','img/sunrise.jpg'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('suprabhat-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);if(e.request.method!=='GET')return;
