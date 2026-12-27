@@ -200,7 +200,7 @@ function sign(al,cy,C=DARK,r=100,x=540,max=900,pill=false){
  if(photo)face(flip?x0+w-R:x0+R,cy,r);
  if(n){font(700,s);const nx=photo&&!flip?x0+2*R+28:x0;if(pill)box(nx-24,cy-46,nw+48,92,24,'rgba(24,8,14,.72)');g.textAlign='left';g.fillStyle=C.body;pill?glow():inks(C);g.fillText(n,nx,cy+3);glow()}
 }
-function mark(C,x=540,y=H-44){font(700,32);const m=link()?link().replace(/^https:\/\/|\/$/g,''):'Suprabhat Cards',w=g.measureText(m).width+40;box(x-w/2,y-23,w,46,23,'rgba(24,8,14,.6)');g.textAlign='center';g.fillStyle='#fff';glow();g.fillText(m,x,y+2)}
+function mark(C,x=540,y=H-44){let z=32;font(700,z);const m=link()?link().replace(/^https:\/\/|\/$/g,''):'Suprabhat Cards',room=x<540?440:900;while(g.measureText(m).width>room&&z>20)font(700,--z);const w=g.measureText(m).width+40;box(x-w/2,y-23,w,46,23,'rgba(24,8,14,.6)');g.textAlign='center';g.fillStyle='#fff';glow();g.fillText(m,x,y+2)}
 function back0(img,x=0,y=0,w=W,h=H,up=0){ // up=1 lifts the flowers, so words can sit below them
  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
  if(S.flip&&S.bg!=='own'){g.translate(2*x+w,0);g.scale(-1,1)}
